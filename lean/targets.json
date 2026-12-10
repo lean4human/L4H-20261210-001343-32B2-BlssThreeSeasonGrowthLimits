@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001343-32B2-BlssThreeSeasonGrowthLimits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $a,b\\in\\mathbb{R}$ with $b\\le a$. For each migration rate $m>0$ and period $T>0$, put $h=T/3$. In system (39), the column state follows $\\dot x=A_i x$ in season $i$, with the generators below.\n\n$$\n\\begin{aligned}\n A_1 &= \\begin{pmatrix} a-m&0&0\\\\ m&b&0\\\\ 0&0&b \\end{pmatrix},\\\\[3pt]\n A_2 &= \\begin{pmatrix} b&0&m\\\\ 0&b&0\\\\ 0&0&a-m \\end{pmatrix},\\\\[3pt]\n A_3 &= \\begin{pmatrix} b&0&0\\\\ 0&a-m&0\\\\ 0&m&b \\end{pmatrix}.\n\\end{aligned}\n$$\n\nThe seasons run in the order $A_1,A_2,A_3$, each for time $h$, and repeat every $T$. The monodromy matrix $M_{a,b}(m,T)$ and the growth rate $\\Lambda(m,T)$ are given by the following formulas, where $\\rho$ is the spectral radius over $\\mathbb{C}$.\n\n$$\n M_{a,b}(m,T)=e^{hA_3}e^{hA_2}e^{hA_1},\n \\qquad \\Lambda(m,T)=\\frac{\\log \\rho(M_{a,b}(m,T))}{T}.\n$$\n\nConjecture 2 asserts that for every such $a,b$, both of the following limits hold for every positive value of the parameter kept fixed.\n\n$$\n\\begin{aligned}\n \\lim_{m\\to+\\infty}\\Lambda(m,T)&=b && (T>0),\\\\\n \\lim_{T\\to+\\infty}\\Lambda(m,T)&=\\frac{a+b-m}{2} && (m>0).\n\\end{aligned}\n$$",
+          "title": "Benaïm–Lobry–Sari–Strickler Conjecture 2 on growth limits under three-season unidirectional migration",
+          "value": "The conjecture specifies how large migration rates and long periods separately affect the growth rate when each season has a reducible migration matrix."
+        },
+        "zh": {
+          "statement": "设 $a,b\\in\\mathbb{R}$ 且 $b\\le a$。对每个迁移率 $m>0$ 和周期 $T>0$，令 $h=T/3$。在系统 (39) 的第 $i$ 个季节，列状态满足 $\\dot x=A_i x$，各季节的生成矩阵如下。\n\n$$\n\\begin{aligned}\n A_1 &= \\begin{pmatrix} a-m&0&0\\\\ m&b&0\\\\ 0&0&b \\end{pmatrix},\\\\[3pt]\n A_2 &= \\begin{pmatrix} b&0&m\\\\ 0&b&0\\\\ 0&0&a-m \\end{pmatrix},\\\\[3pt]\n A_3 &= \\begin{pmatrix} b&0&0\\\\ 0&a-m&0\\\\ 0&m&b \\end{pmatrix}.\n\\end{aligned}\n$$\n\n三个季节按 $A_1,A_2,A_3$ 的顺序发生，各持续 $h$，每隔 $T$ 重复一次。周期推进矩阵 $M_{a,b}(m,T)$ 和增长率 $\\Lambda(m,T)$ 由下式给出，其中 $\\rho$ 表示在 $\\mathbb{C}$ 上取的谱半径。\n\n$$\n M_{a,b}(m,T)=e^{hA_3}e^{hA_2}e^{hA_1},\n \\qquad \\Lambda(m,T)=\\frac{\\log \\rho(M_{a,b}(m,T))}{T}.\n$$\n\n猜想 2 断言，对每组满足条件的 $a,b$，以下两个极限都对所固定参数的每个正值成立。\n\n$$\n\\begin{aligned}\n \\lim_{m\\to+\\infty}\\Lambda(m,T)&=b && (T>0),\\\\\n \\lim_{T\\to+\\infty}\\Lambda(m,T)&=\\frac{a+b-m}{2} && (m>0).\n\\end{aligned}\n$$",
+          "title": "Benaïm、Lobry、Sari 和 Strickler 关于三季单向迁移增长率极限的猜想 2",
+          "value": "该猜想分别刻画迁移率很大和周期很长时的增长率，其中每个季节的迁移矩阵都是可约的。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Benaïm",
+          "Claude Lobry",
+          "Tewfik Sari",
+          "Edouard Strickler"
+        ],
+        "locator": "§3.2.2, p. 30, Conjecture 2, beginning “For the system (39) we conjecture”. System (39), matrices (40) and the ordering b ≤ a are on p. 29, including Fig. 9.",
+        "path": "README.md",
+        "prior_credit": "Benaïm, Lobry, Sari and Strickler pose both limits in Conjecture 2. Their Theorem 15 (p. 13) gives Λ(m,T) ≥ b for system (39), since the minimum local growth rate is always b and the averaged migration matrix is irreducible by the proof of Proposition 26 (p. 31). Any long-period limit must therefore be at least b. At a = 1, b = −1 and m = 3, the proposed limit is −3/2, so this bound refutes the conjunction. The pinned TrureTuring declaration result gives the formal refutation, and correctedLimits gives the exact values of both limits.",
+        "revision": "0974c76c76cf4ca8dc666cbd8837fbdb69b30a99",
+        "sha256": "9bab77c7341e90e7a7e524d6b454db1848c765ab87b9e0f0b4150bde068633c6"
+      },
+      "state": "preparing",
+      "target_digest": "356aff1533eb98e809caf59d0215d9656109ac4e2718127a6816d2aba4149015"
+    }
+  }
 }
