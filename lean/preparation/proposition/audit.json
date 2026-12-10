@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The relation b ≤ a retains equality, and the fixed positive parameters range arbitrarily close to zero. A real atTop tail eventually satisfies the moving variable’s strict positivity.",
+      "clause": "domain-and-quantifiers",
+      "conclusion": "The common ordering hypothesis scopes over the two assertions joined by and in the source and by conjunction in Lean.",
+      "definitions": "Here a and b are local growth rates before migration is added. The symbols m and T stand for the positive migration intensity and the physical period.",
+      "dependencies": "This reading uses system (39), its Figure 9 and the exact wording of Conjecture 2. The target states the outer parameters and their ordering explicitly.",
+      "hypotheses": "Figure 9 gives b ≤ a for system (39). Conjecture 2 explicitly fixes T > 0 for the first assertion and m > 0 for the second assertion.",
+      "nonvacuity": "The choices a = 1, b = −1, m = 3 and T = 1 satisfy the ordering and positivity hypotheses for both limit families.",
+      "quantifiers": "The outer universal quantifiers range over both real growth parameters. Inside their common implication, each limit is quantified over every positive value of its fixed parameter.",
+      "scope_and_credit": "Benaïm, Lobry, Sari and Strickler supply the model and conjecture. No numerical choice from the illustrative Figure 11 is imposed on a or b.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The piecewise constant flow joins continuously at the season boundaries. The product remains defined when a − m = b because the matrix exponential takes every real matrix.",
+      "clause": "seasonal-generators-and-order",
+      "conclusion": "Because the first exponential acts first on a column, the monodromy is exp(hA₃) exp(hA₂) exp(hA₁), as in the frozen README and the Lean definition.",
+      "definitions": "The matrices in equation (40) have off-diagonal m in positions (2,1), (1,3), (3,2) respectively. Their a − m diagonals are respectively in positions (1,1), (3,3), (2,2). All other diagonals are b.",
+      "dependencies": "The three explicit Lean matrix literals match equation (40) entry by entry. NormedSpace.exp and real scalar multiplication implement the constant-generator flow in equation (39).",
+      "hypotheses": "Equation (39) assigns the intervals [0,T/3), [T/3,2T/3) and [2T/3,T) to A₁, A₂ and A₃ in order. The state is a column vector.",
+      "nonvacuity": "At every positive period the three exponentials are invertible. Their product is a well-defined and invertible real 3 × 3 matrix.",
+      "quantifiers": "Each admissible triple a, b, m fixes three generators. Each admissible T gives one common season duration T/3 in each matrix exponential.",
+      "scope_and_credit": "This row formalizes the paper authors’ system (39). Their separately presented system (41) interchanges the second and third seasons and belongs to Conjecture 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive period justifies division by T. The invertible period matrix has a positive finite spectral radius, so real logarithm and conversion from the extended nonnegative radius agree with the source expression.",
+      "clause": "growth-rate",
+      "conclusion": "Corollary 4 gives the natural logarithm of the positive Perron root divided by the physical period T. The Lean expression uses Real.log of the real spectral radius divided by T.",
+      "definitions": "Section 2.1 identifies the positive Perron root with the eigenvalue of maximal modulus. Mapping entries to the complex numbers gives the spectrum used in the Lean growth formula.",
+      "dependencies": "The growth definition uses the period matrix, complex scalar extension, Mathlib spectralRadius and Real.log. The paper supplies the interpretation via Corollary 4.",
+      "hypotheses": "The period is positive. Each seasonal generator is Metzler, and the average migration graph is the irreducible directed three-cycle exhibited in the proof of Proposition 26.",
+      "nonvacuity": "Every positive m and T gives an invertible matrix product in dimension three. Its positive spectral radius makes the rate formula meaningful on the admissible domain.",
+      "quantifiers": "For every admissible parameter choice the growth function takes the period matrix for that choice and returns a real rate per unit of physical time.",
+      "scope_and_credit": "The logarithmic growth rate belongs to the authors’ model. The exact asymptotic values and the formal disproof are recorded separately in the pinned TrureTuring declarations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion covers a = b and arbitrary positive fixed periods. The limit is a positive-infinity limit on m and uses no value at zero.",
+      "clause": "high-migration-limit",
+      "conclusion": "The neighborhood filter of b encodes the proposed real limit b, matching the first assertion on p. 30 and its display in the frozen manuscript.",
+      "definitions": "The quantity being limited is the logarithmic growth of the same system (39) monodromy, computed per unit time with period T fixed.",
+      "dependencies": "This row uses the common Lean growth definition. The first component of the pinned correctedLimits theorem gives the exact same asserted limit.",
+      "hypotheses": "The outer b ≤ a and the inner 0 < T appear in the Lean target. The moving real m is eventually positive along atTop.",
+      "nonvacuity": "Setting a = 1, b = −1 and T = 1 gives an admissible fixed period and a growth function defined along the whole positive m tail.",
+      "quantifiers": "For any fixed admissible a and b and any fixed positive real period T, m alone tends to positive infinity, as encoded by the lambda expression with fixed T.",
+      "scope_and_credit": "This is the first assertion proposed by the four paper authors for system (39). The pinned exact result establishes this assertion and refutes the conjunction via the other assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All positive fixed migration rates are included, including m = a − b when positive and m > a − b. The source assigns the denominator 2 to the claimed limiting rate.",
+      "clause": "long-period-limit",
+      "conclusion": "The frozen conclusion is convergence to (a + b − m)/2. Its sign on m and its entire numerator match the printed conjecture.",
+      "definitions": "The quantity being limited is again the growth rate of system (39), now with each season growing in length as T/3.",
+      "dependencies": "The second component of correctedLimits gives the actual maximum of b and (a + b − m)/2. The fixed result declaration applies uniqueness of the real limit to obtain the refutation.",
+      "hypotheses": "The outer ordering b ≤ a and the inner condition 0 < m are the source hypotheses. The moving real T is eventually positive along atTop.",
+      "nonvacuity": "The fixed rates a = 1, b = −1 and m = 3 satisfy the premises. The conjecture then prescribes −3/2 and the pinned exact theorem gives −1.",
+      "quantifiers": "For any fixed admissible a and b and any fixed positive real migration rate m, T alone tends to positive infinity, as encoded by the partial application growth a b m.",
+      "scope_and_credit": "The assertion is credited to the four authors. Their Theorem 15 together with the verified irreducibility already implies the counterexample, and TrureTuring supplies the fixed formal disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6f20fee92617cd15765e353662582663a2f8e152f3efaefaa23ec4c3df530818",
+  "repository": "lean4human/L4H-20261210-001343-32B2-BlssThreeSeasonGrowthLimits",
+  "reviewer_operation": "site-review-EP7eea6z0FUXJQuzCMuVAX62z5WlhJtBA1n4Iy7P63s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "System (39), all entries of matrices (40), the season intervals, and the Figure 9 ordering determine the model completely. Corollary 4 gives the growth rate used in Conjecture 2. The two distinct universal limits on p. 30 match the exact README excerpts and Lean fragments below, including the complete real parameter range and positivity on the fixed variables. The p. 32 Figure 11 caption illustrates the same conjecture at specific parameters.",
+  "source_digest": "9bab77c7341e90e7a7e524d6b454db1848c765ab87b9e0f0b4150bde068633c6",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想分别刻画迁移率很大和周期很长时的增长率，其中每个季节的迁移矩阵都是可约的。"
         }
       },
+      "review": {
+        "boundary_cases": "The ordering includes a = b and the positive domains allow m = a − b when a > b. For each limit the parameter varying to positive infinity is eventually positive.",
+        "correspondence": {
+          "conclusion": "The conjecture asserts the conjunction of the high-migration limit b and the long-period limit (a + b − m)/2, with both limit variables tending to positive infinity.",
+          "correspondence": "The README and both publication locales carry the same matrices, product order, rate normalization and limit claims as the paper. The frozen Lean file implements each claim over the same parameter range.",
+          "definitions": "Three equal intervals of length T/3 act on column states by A₁, A₂, A₃. Their exponentials compose with A₁ acting first. Growth is the natural logarithm of the positive Perron root divided by T.",
+          "hypotheses": "The rates a and b are real with b ≤ a. Each limit fixes the other parameter at an arbitrary positive real value. System (39) has a piecewise constant generator and an irreducible average migration matrix.",
+          "reviewer": "site-review-EP7eea6z0FUXJQuzCMuVAX62z5WlhJtBA1n4Iy7P63s",
+          "scope": "The target registers both assertions of system (39). Theorem 15 yields a counterexample to the conjunction, and the pinned TrureTuring theorem formalizes the disproof on the same model.",
+          "source_statement": "Conjecture 2 at §3.2.2 p. 30 states the two limits for system (39). The matrices (40) and b ≤ a appear on p. 29, and Corollary 4 on p. 7 gives the growth-rate formula."
+        },
+        "dependencies": "Equations (39)–(40) fix the season generators and timing. Section 2.1 and Corollary 4 justify the growth formula. The Lean target imports Mathlib and the disproof cites the version-pinned TrureTuring theorem.",
+        "domains": "The seasonal matrices are real 3 × 3 matrices, with the monodromy extended entrywise to complex matrices to take its spectral radius. The limit filters and the logarithmic growth rate have real type.",
+        "evidence": {
+          "audit_sha256": "9725c9a8db2780136041c5dae13b48ed7aee3815a7abadfb201b2a45b8971698",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6f20fee92617cd15765e353662582663a2f8e152f3efaefaa23ec4c3df530818"
+        },
+        "nonvacuity": "Parameters a = 1, b = −1, m = 3 and period T = 1 instantiate the model. The product of three invertible matrix exponentials has positive spectral radius and admits the logarithm used in the definition.",
+        "preparer": "site-publication-0974c76c76cf4ca8dc666cbd8837fbdb69b30a99",
+        "reviewer": "site-review-EP7eea6z0FUXJQuzCMuVAX62z5WlhJtBA1n4Iy7P63s",
+        "source_sha256": "9bab77c7341e90e7a7e524d6b454db1848c765ab87b9e0f0b4150bde068633c6",
+        "target_digest": "356aff1533eb98e809caf59d0215d9656109ac4e2718127a6816d2aba4149015"
+      },
       "source": {
         "authors": [
           "Michel Benaïm",
@@ -37,7 +61,7 @@
         "revision": "0974c76c76cf4ca8dc666cbd8837fbdb69b30a99",
         "sha256": "9bab77c7341e90e7a7e524d6b454db1848c765ab87b9e0f0b4150bde068633c6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "356aff1533eb98e809caf59d0215d9656109ac4e2718127a6816d2aba4149015"
     }
   }
