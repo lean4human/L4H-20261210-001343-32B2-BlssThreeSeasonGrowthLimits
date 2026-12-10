@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a,b\\in\\mathbb{R}$ with $b\\le a$. For each migration rate $m>0$ and period $T>0$, put $h=T/3$. In system (39), the column state follows $\\dot x=A_i x$ in season $i$, with the generators below.",
+      "id": "domain-and-quantifiers",
+      "lean_fragment": "∀ a b : ℝ, b ≤ a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n A_1 &= \\begin{pmatrix} a-m&0&0\\\\ m&b&0\\\\ 0&0&b \\end{pmatrix},\\\\[3pt]\n A_2 &= \\begin{pmatrix} b&0&m\\\\ 0&b&0\\\\ 0&0&a-m \\end{pmatrix},\\\\[3pt]\n A_3 &= \\begin{pmatrix} b&0&0\\\\ 0&a-m&0\\\\ 0&m&b \\end{pmatrix}.\n\\end{aligned}\n$$\n\nThe seasons run in the order $A_1,A_2,A_3$, each for time $h$, and repeat every $T$. The monodromy matrix $M_{a,b}(m,T)$ and the growth rate $\\Lambda(m,T)$ are given by the following formulas, where $\\rho$ is the spectral radius over $\\mathbb{C}$.",
+      "id": "seasonal-generators-and-order",
+      "lean_fragment": "noncomputable def BlssConjectureTwo.seasonOne (a b m : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=\n  !![a - m, 0, 0; m, b, 0; 0, 0, b]\n\n/-- The generator during the middle third of the period in system (39). -/\nnoncomputable def BlssConjectureTwo.seasonTwo (a b m : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=\n  !![b, 0, m; 0, b, 0; 0, 0, a - m]\n\n/-- The generator during the last third of the period in system (39). -/\nnoncomputable def BlssConjectureTwo.seasonThree (a b m : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=\n  !![b, 0, 0; 0, a - m, 0; 0, m, b]\n\n/-- The matrix advancing a column state by one period. -/\nnoncomputable def BlssConjectureTwo.monodromy (a b m T : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=\n  NormedSpace.exp ((T / 3) • BlssConjectureTwo.seasonThree a b m) *\n    NormedSpace.exp ((T / 3) • BlssConjectureTwo.seasonTwo a b m) *\n    NormedSpace.exp ((T / 3) • BlssConjectureTwo.seasonOne a b m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n M_{a,b}(m,T)=e^{hA_3}e^{hA_2}e^{hA_1},\n \\qquad \\Lambda(m,T)=\\frac{\\log \\rho(M_{a,b}(m,T))}{T}.\n$$",
+      "id": "growth-rate",
+      "lean_fragment": "noncomputable def BlssConjectureTwo.growth (a b m T : ℝ) : ℝ :=\n  Real.log (spectralRadius ℂ ((BlssConjectureTwo.monodromy a b m T).map (algebraMap ℝ ℂ))).toReal / T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{m\\to+\\infty}\\Lambda(m,T)&=b && (T>0)",
+      "id": "high-migration-limit",
+      "lean_fragment": "(∀ T : ℝ, 0 < T → Tendsto (fun m => BlssConjectureTwo.growth a b m T) atTop (𝓝 b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{T\\to+\\infty}\\Lambda(m,T)&=\\frac{a+b-m}{2} && (m>0).",
+      "id": "long-period-limit",
+      "lean_fragment": "(∀ m : ℝ, 0 < m → Tendsto (BlssConjectureTwo.growth a b m) atTop (𝓝 ((a + b - m) / 2)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0974c76c76cf4ca8dc666cbd8837fbdb69b30a99",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target preserves the real parameters, the hypothesis b ≤ a, the A1,A2,A3 chronological product, and both positive-tail limits. The pinned upstream theorem supplies a formal disproof.",
+      "credit": "Michel Benaïm, Claude Lobry, Tewfik Sari and Edouard Strickler posed Conjecture 2 in arXiv:2407.07553v2. Their Theorem 15 and the proof of Proposition 26 jointly imply a counterexample. TrureTuring supplies the exact limits and the formal disproof.",
+      "motivation": "The paper asks for two asymptotic growth-rate limits in the three-season system (39), with each seasonal migration generator reducible and the averaged migration graph irreducible.",
+      "statement": "Let $a,b\\in\\mathbb{R}$ with $b\\le a$. For each migration rate $m>0$ and period $T>0$, put $h=T/3$. In system (39), the column state follows $\\dot x=A_i x$ in season $i$, with the generators below.\n\n$$\n\\begin{aligned}\n A_1 &= \\begin{pmatrix} a-m&0&0\\\\ m&b&0\\\\ 0&0&b \\end{pmatrix},\\\\[3pt]\n A_2 &= \\begin{pmatrix} b&0&m\\\\ 0&b&0\\\\ 0&0&a-m \\end{pmatrix},\\\\[3pt]\n A_3 &= \\begin{pmatrix} b&0&0\\\\ 0&a-m&0\\\\ 0&m&b \\end{pmatrix}.\n\\end{aligned}\n$$\n\nThe seasons run in the order $A_1,A_2,A_3$, each for time $h$, and repeat every $T$. The monodromy matrix $M_{a,b}(m,T)$ and the growth rate $\\Lambda(m,T)$ are given by the following formulas, where $\\rho$ is the spectral radius over $\\mathbb{C}$.\n\n$$\n M_{a,b}(m,T)=e^{hA_3}e^{hA_2}e^{hA_1},\n \\qquad \\Lambda(m,T)=\\frac{\\log \\rho(M_{a,b}(m,T))}{T}.\n$$\n\nConjecture 2 asserts that for every such $a,b$, both of the following limits hold for every positive value of the parameter kept fixed.\n\n$$\n\\begin{aligned}\n \\lim_{m\\to+\\infty}\\Lambda(m,T)&=b && (T>0),\\\\\n \\lim_{T\\to+\\infty}\\Lambda(m,T)&=\\frac{a+b-m}{2} && (m>0).\n\\end{aligned}\n$$",
+      "title": "Benaïm–Lobry–Sari–Strickler Conjecture 2 on growth limits under three-season unidirectional migration"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标保留实参数、条件 b ≤ a、按 A1、A2、A3 的时间顺序组成的周期乘积以及两个正向趋于无穷的极限。固定上游定理给出形式化否证。",
+      "credit": "Michel Benaïm、Claude Lobry、Tewfik Sari 和 Edouard Strickler 在 arXiv:2407.07553v2 提出猜想 2。该文定理 15 与命题 26 的证明开头共同蕴含反例。TrureTuring 给出精确极限和形式化否证。",
+      "motivation": "论文研究三季系统 (39) 的两个增长率渐近极限，每季迁移生成矩阵可约，而平均迁移图不可约。",
+      "statement": "设 $a,b\\in\\mathbb{R}$ 且 $b\\le a$。对每个迁移率 $m>0$ 和周期 $T>0$，令 $h=T/3$。在系统 (39) 的第 $i$ 个季节，列状态满足 $\\dot x=A_i x$，各季节的生成矩阵如下。\n\n$$\n\\begin{aligned}\n A_1 &= \\begin{pmatrix} a-m&0&0\\\\ m&b&0\\\\ 0&0&b \\end{pmatrix},\\\\[3pt]\n A_2 &= \\begin{pmatrix} b&0&m\\\\ 0&b&0\\\\ 0&0&a-m \\end{pmatrix},\\\\[3pt]\n A_3 &= \\begin{pmatrix} b&0&0\\\\ 0&a-m&0\\\\ 0&m&b \\end{pmatrix}.\n\\end{aligned}\n$$\n\n三个季节按 $A_1,A_2,A_3$ 的顺序发生，各持续 $h$，每隔 $T$ 重复一次。周期推进矩阵 $M_{a,b}(m,T)$ 和增长率 $\\Lambda(m,T)$ 由下式给出，其中 $\\rho$ 表示在 $\\mathbb{C}$ 上取的谱半径。\n\n$$\n M_{a,b}(m,T)=e^{hA_3}e^{hA_2}e^{hA_1},\n \\qquad \\Lambda(m,T)=\\frac{\\log \\rho(M_{a,b}(m,T))}{T}.\n$$\n\n猜想 2 断言，对每组满足条件的 $a,b$，以下两个极限都对所固定参数的每个正值成立。\n\n$$\n\\begin{aligned}\n \\lim_{m\\to+\\infty}\\Lambda(m,T)&=b && (T>0),\\\\\n \\lim_{T\\to+\\infty}\\Lambda(m,T)&=\\frac{a+b-m}{2} && (m>0).\n\\end{aligned}\n$$",
+      "title": "Benaïm、Lobry、Sari 和 Strickler 关于三季单向迁移增长率极限的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001343-32B2-BlssThreeSeasonGrowthLimits",
+  "review_scope": {
+    "boundary_cases": "The ordering includes a = b and the positive domains allow m = a − b when a > b. For each limit the parameter varying to positive infinity is eventually positive.",
+    "correspondence": {
+      "conclusion": "The conjecture asserts the conjunction of the high-migration limit b and the long-period limit (a + b − m)/2, with both limit variables tending to positive infinity.",
+      "correspondence": "The README and both publication locales carry the same matrices, product order, rate normalization and limit claims as the paper. The frozen Lean file implements each claim over the same parameter range.",
+      "definitions": "Three equal intervals of length T/3 act on column states by A₁, A₂, A₃. Their exponentials compose with A₁ acting first. Growth is the natural logarithm of the positive Perron root divided by T.",
+      "hypotheses": "The rates a and b are real with b ≤ a. Each limit fixes the other parameter at an arbitrary positive real value. System (39) has a piecewise constant generator and an irreducible average migration matrix.",
+      "reviewer": "site-review-EP7eea6z0FUXJQuzCMuVAX62z5WlhJtBA1n4Iy7P63s",
+      "scope": "The target registers both assertions of system (39). Theorem 15 yields a counterexample to the conjunction, and the pinned TrureTuring theorem formalizes the disproof on the same model.",
+      "source_statement": "Conjecture 2 at §3.2.2 p. 30 states the two limits for system (39). The matrices (40) and b ≤ a appear on p. 29, and Corollary 4 on p. 7 gives the growth-rate formula."
+    },
+    "dependencies": "Equations (39)–(40) fix the season generators and timing. Section 2.1 and Corollary 4 justify the growth formula. The Lean target imports Mathlib and the disproof cites the version-pinned TrureTuring theorem.",
+    "domains": "The seasonal matrices are real 3 × 3 matrices, with the monodromy extended entrywise to complex matrices to take its spectral radius. The limit filters and the logarithmic growth rate have real type.",
+    "nonvacuity": "Parameters a = 1, b = −1, m = 3 and period T = 1 instantiate the model. The product of three invertible matrix exponentials has positive spectral radius and admits the logarithm used in the definition.",
+    "preparer": "site-publication-0974c76c76cf4ca8dc666cbd8837fbdb69b30a99",
+    "reviewer": "site-review-EP7eea6z0FUXJQuzCMuVAX62z5WlhJtBA1n4Iy7P63s",
+    "source_sha256": "9bab77c7341e90e7a7e524d6b454db1848c765ab87b9e0f0b4150bde068633c6",
+    "target_digest": "356aff1533eb98e809caf59d0215d9656109ac4e2718127a6816d2aba4149015"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Benaïm",
+      "Claude Lobry",
+      "Tewfik Sari",
+      "Edouard Strickler"
+    ],
+    "locator": "§3.2.2, p. 30, Conjecture 2, beginning “For the system (39) we conjecture”. System (39), matrices (40) and the ordering b ≤ a are on p. 29, including Fig. 9.",
+    "path": "README.md",
+    "prior_credit": "Benaïm, Lobry, Sari and Strickler pose both limits in Conjecture 2. Their Theorem 15 (p. 13) gives Λ(m,T) ≥ b for system (39), since the minimum local growth rate is always b and the averaged migration matrix is irreducible by the proof of Proposition 26 (p. 31). Any long-period limit must therefore be at least b. At a = 1, b = −1 and m = 3, the proposed limit is −3/2, so this bound refutes the conjunction. The pinned TrureTuring declaration result gives the formal refutation, and correctedLimits gives the exact values of both limits.",
+    "revision": "0974c76c76cf4ca8dc666cbd8837fbdb69b30a99",
+    "sha256": "9bab77c7341e90e7a7e524d6b454db1848c765ab87b9e0f0b4150bde068633c6"
+  },
+  "source_digest": "9bab77c7341e90e7a7e524d6b454db1848c765ab87b9e0f0b4150bde068633c6",
+  "sources": {
+    "README.md": {
+      "sha256": "9bab77c7341e90e7a7e524d6b454db1848c765ab87b9e0f0b4150bde068633c6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Matrix\nopen scoped Matrix Topology ENNReal\n\n/-- The generator during the first third of the period in system (39). -/\nnoncomputable def BlssConjectureTwo.seasonOne (a b m : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=\n  !![a - m, 0, 0; m, b, 0; 0, 0, b]\n\n/-- The generator during the middle third of the period in system (39). -/\nnoncomputable def BlssConjectureTwo.seasonTwo (a b m : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=\n  !![b, 0, m; 0, b, 0; 0, 0, a - m]\n\n/-- The generator during the last third of the period in system (39). -/\nnoncomputable def BlssConjectureTwo.seasonThree (a b m : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=\n  !![b, 0, 0; 0, a - m, 0; 0, m, b]\n\n/-- The matrix advancing a column state by one period. -/\nnoncomputable def BlssConjectureTwo.monodromy (a b m T : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=\n  NormedSpace.exp ((T / 3) • BlssConjectureTwo.seasonThree a b m) *\n    NormedSpace.exp ((T / 3) • BlssConjectureTwo.seasonTwo a b m) *\n    NormedSpace.exp ((T / 3) • BlssConjectureTwo.seasonOne a b m)\n\n/-- The logarithm of the spectral radius over the complexes, divided by the period. -/\nnoncomputable def BlssConjectureTwo.growth (a b m T : ℝ) : ℝ :=\n  Real.log (spectralRadius ℂ ((BlssConjectureTwo.monodromy a b m T).map (algebraMap ℝ ℂ))).toReal / T\n\n/-- Conjecture 2 of arXiv:2407.07553v2. The real tails are eventually positive. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b : ℝ, b ≤ a →\n    (∀ T : ℝ, 0 < T → Tendsto (fun m => BlssConjectureTwo.growth a b m T) atTop (𝓝 b)) ∧\n    (∀ m : ℝ, 0 < m → Tendsto (BlssConjectureTwo.growth a b m) atTop (𝓝 ((a + b - m) / 2)))\n",
+    "state": "preparing",
+    "target_digest": "356aff1533eb98e809caf59d0215d9656109ac4e2718127a6816d2aba4149015"
+  },
+  "target_id": "proposition"
+}
